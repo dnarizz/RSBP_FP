@@ -1,0 +1,95 @@
+=== HASIL PENGUJIAN SWI-PROLOG (CQ1 - CQ9) ===
+
+[CQ1] Obat mengandung parasetamol (obat, bentuk_sediaan, dosis_mg):
+  - panadol_500,kaplet,500
+  - panadol_extra,kaplet,565
+  - sanmol_500,tablet,500
+  - sanmol_sirup,sirup,120
+
+[CQ2] Obat keras untuk hipertensi (obat, produsen):
+  - capoten_25,kalbe_farma
+  - concor_5,merck_indonesia
+  - norvask_5,pfizer_indonesia
+
+[CQ3] Obat golongan analgesik (inferensi rekursif):
+  - aspilet_80
+  - panadol_500
+  - panadol_extra
+  - ponstan_500
+  - proris_400
+  - sanmol_500
+  - sanmol_sirup
+
+[CQ4] Pasangan obat berinteraksi (O1, O2, Z1, Z2, tingkat):
+  - aspilet_80,capoten_25,aspirin,kaptopril,moderat
+  - aspilet_80,proris_400,aspirin,ibuprofen,moderat
+  - aspilet_80,simarc_2,aspirin,warfarin,mayor
+  - capoten_25,glucophage_500,kaptopril,metformin,minor
+  - capoten_25,proris_400,kaptopril,ibuprofen,moderat
+  - erysanbe_500,simarc_2,eritromisin,warfarin,moderat
+  - ponstan_500,simarc_2,asam_mefenamat,warfarin,mayor
+  - proris_400,simarc_2,ibuprofen,warfarin,mayor
+
+[CQ5a] Obat kombinasi (>1 zat aktif):
+  - claneksi_500
+  - mylanta_sirup
+  - panadol_extra
+  - promag_tablet
+
+[CQ5b] Obat berisiko interaksi:
+  - aspilet_80
+  - capoten_25
+  - erysanbe_500
+  - glucophage_500
+  - ponstan_500
+  - proris_400
+  - simarc_2
+
+[CQ6] Analgesik aman untuk pasien_budi (minum simarc_2 & tukak_lambung):
+  - panadol_500
+  - panadol_extra
+  - sanmol_500
+  - sanmol_sirup
+
+[CQ7] Obat alternatif pengganti amoxsan_500 tanpa amoksisilin:
+  - erysanbe_500
+  - zithromax_500
+
+[CQ8] Obat tanpa catatan interaksi dengan simarc_2 (CWA):
+  - amoxsan_500
+  - capoten_25
+  - claneksi_500
+  - concor_5
+  - glucophage_500
+  - mylanta_sirup
+  - norvask_5
+  - panadol_500
+  - panadol_extra
+  - promag_tablet
+  - sanmol_500
+  - sanmol_sirup
+  - tolak_angin_herbal
+  - zithromax_500
+
+[CQ9a] Obat belum tercatat kategori kehamilannya:
+  - mylanta_sirup
+  - promag_tablet
+  - tolak_angin_herbal
+
+[CQ9b] Obat dianggap aman hamil menurut CWA (tidak ada fakta kontraindikasi):
+  - amoxsan_500
+  - claneksi_500
+  - concor_5
+  - erysanbe_500
+  - glucophage_500
+  - mylanta_sirup
+  - norvask_5
+  - panadol_500
+  - panadol_extra
+  - ponstan_500
+  - promag_tablet
+  - proris_400
+  - sanmol_500
+  - sanmol_sirup
+  - tolak_angin_herbal
+  - zithromax_500
