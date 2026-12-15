@@ -1,0 +1,1238 @@
+@prefix : <http://www.semanticweb.org/rsbp/ontologies/katalog-obat#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/rsbp/ontologies/katalog-obat> .
+
+<http://www.semanticweb.org/rsbp/ontologies/katalog-obat> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#berinteraksiDengan
+:berinteraksiDengan rdf:type owl:ObjectProperty ,
+                             owl:SymmetricProperty ;
+                    rdfs:domain :ZatAktif ;
+                    rdfs:range :ZatAktif .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#berinteraksiObatDengan
+:berinteraksiObatDengan rdf:type owl:ObjectProperty ,
+                                 owl:SymmetricProperty ;
+                        rdfs:domain :Obat ;
+                        rdfs:range :Obat ;
+                        owl:propertyChainAxiom ( :mengandungZatAktif
+                                                 :berinteraksiDengan
+                                                 :terkandungDalam
+                                               ) .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#diindikasikanUntuk
+:diindikasikanUntuk rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Obat ;
+                    rdfs:range :Indikasi .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#diproduksiOleh
+:diproduksiOleh rdf:type owl:ObjectProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain :Obat ;
+                rdfs:range :Produsen .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#kontraindikasiPada
+:kontraindikasiPada rdf:type owl:ObjectProperty ;
+                    rdfs:domain :ZatAktif ;
+                    rdfs:range :KondisiKontraindikasi .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#memilikiKondisi
+:memilikiKondisi rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Pasien ;
+                 rdfs:range :KondisiKontraindikasi .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#mengandungZatAktif
+:mengandungZatAktif rdf:type owl:ObjectProperty ;
+                    owl:inverseOf :terkandungDalam ;
+                    rdfs:domain :Obat ;
+                    rdfs:range :ZatAktif .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#sedangMengonsumsi
+:sedangMengonsumsi rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Pasien ;
+                   rdfs:range :Obat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#setaraTerapiDengan
+:setaraTerapiDengan rdf:type owl:ObjectProperty ,
+                             owl:SymmetricProperty ;
+                    rdfs:domain :Obat ;
+                    rdfs:range :Obat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#subGolonganDari
+:subGolonganDari rdf:type owl:ObjectProperty ,
+                          owl:TransitiveProperty ;
+                 rdfs:domain :GolonganObat ;
+                 rdfs:range :GolonganObat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#terkandungDalam
+:terkandungDalam rdf:type owl:ObjectProperty ;
+                 rdfs:domain :ZatAktif ;
+                 rdfs:range :Obat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#termasukGolongan
+:termasukGolongan rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Obat ;
+                  rdfs:range :GolonganObat ;
+                  owl:propertyChainAxiom ( :termasukGolongan
+                                           :subGolonganDari
+                                         ) .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#bentukSediaan
+:bentukSediaan rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Obat ;
+               rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#butuhResep
+:butuhResep rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Obat ;
+            rdfs:range xsd:boolean .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#kategoriKehamilan
+:kategoriKehamilan rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :Obat ;
+                   rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#kekuatanDosisMg
+:kekuatanDosisMg rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Obat ;
+                 rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#namaDagang
+:namaDagang rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Obat ;
+            rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#tingkatInteraksi
+:tingkatInteraksi rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :ZatAktif ;
+                  rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#usiaMinimumTahun
+:usiaMinimumTahun rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Obat ;
+                  rdfs:range xsd:integer .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#AlergiObat
+:AlergiObat rdf:type owl:Class ;
+            rdfs:subClassOf :KondisiKontraindikasi .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GangguanOrgan
+:GangguanOrgan rdf:type owl:Class ;
+               rdfs:subClassOf :PenyakitPenyerta ;
+               owl:disjointWith :GangguanSaluranCerna .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GangguanSaluranCerna
+:GangguanSaluranCerna rdf:type owl:Class ;
+                      rdfs:subClassOf :PenyakitPenyerta .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat
+:GolonganObat rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi
+:Indikasi rdf:type owl:Class ;
+          rdfs:subClassOf :KondisiMedis ;
+          owl:disjointWith :KondisiKontraindikasi .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiFisiologis
+:KondisiFisiologis rdf:type owl:Class ;
+                   rdfs:subClassOf :KondisiKontraindikasi .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiKontraindikasi
+:KondisiKontraindikasi rdf:type owl:Class ;
+                       rdfs:subClassOf :KondisiMedis .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiMedis
+:KondisiMedis rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat
+:Obat rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatAnalgesik
+:ObatAnalgesik rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :Obat
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :termasukGolongan ;
+                                                            owl:hasValue :Analgesik
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] ;
+               rdfs:subClassOf :Obat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebas
+:ObatBebas rdf:type owl:Class ;
+           rdfs:subClassOf :Obat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebasTerbatas
+:ObatBebasTerbatas rdf:type owl:Class ;
+                   rdfs:subClassOf :Obat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBerisikoInteraksi
+:ObatBerisikoInteraksi rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( :Obat
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty :mengandungZatAktif ;
+                                                                    owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                         owl:onProperty :berinteraksiDengan ;
+                                                                                         owl:someValuesFrom :ZatAktif
+                                                                                       ]
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] ;
+                       rdfs:subClassOf :Obat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras
+:ObatKeras rdf:type owl:Class ;
+           rdfs:subClassOf :Obat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKombinasi
+:ObatKombinasi rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( :Obat
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :mengandungZatAktif ;
+                                                            owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                                            owl:onClass :ZatAktif
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] ;
+               rdfs:subClassOf :Obat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKontraindikasiHamil
+:ObatKontraindikasiHamil rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( :Obat
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty :mengandungZatAktif ;
+                                                                      owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                                           owl:onProperty :kontraindikasiPada ;
+                                                                                           owl:hasValue :Kehamilan
+                                                                                         ]
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] ;
+                         rdfs:subClassOf :Obat .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien
+:Pasien rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#PenyakitPenyerta
+:PenyakitPenyerta rdf:type owl:Class ;
+                  rdfs:subClassOf :KondisiKontraindikasi .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen
+:Produsen rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif
+:ZatAktif rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ACE_Inhibitor
+:ACE_Inhibitor rdf:type owl:NamedIndividual ,
+                        :GolonganObat ;
+               :subGolonganDari :Antihipertensi ,
+                                :Obat_Kardiovaskular ;
+               rdfs:label "ACE Inhibitor" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Alergi_Penisilin
+:Alergi_Penisilin rdf:type owl:NamedIndividual ,
+                           :AlergiObat ,
+                           :KondisiKontraindikasi ,
+                           :KondisiMedis ;
+                  rdfs:label "Alergi Penisilin" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aluminium_Hidroksida
+:Aluminium_Hidroksida rdf:type owl:NamedIndividual ,
+                               :ZatAktif ;
+                      :terkandungDalam :Mylanta_Sirup ;
+                      rdfs:label "Aluminium Hidroksida" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amlodipin
+:Amlodipin rdf:type owl:NamedIndividual ,
+                    :ZatAktif ;
+           :terkandungDalam :Norvask_5 ;
+           rdfs:label "Amlodipin" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amoksisilin
+:Amoksisilin rdf:type owl:NamedIndividual ,
+                      :ZatAktif ;
+             :kontraindikasiPada :Alergi_Penisilin ;
+             :terkandungDalam :Amoxsan_500 ,
+                              :Claneksi_500 ;
+             rdfs:label "Amoksisilin" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amoxsan_500
+:Amoxsan_500 rdf:type owl:NamedIndividual ,
+                      :Obat ,
+                      :ObatKeras ;
+             :diindikasikanUntuk :Infeksi_Bakteri ;
+             :diproduksiOleh :Sanbe_Farma ;
+             :mengandungZatAktif :Amoksisilin ;
+             :termasukGolongan :Antibiotik ,
+                               :Antiinfeksi ,
+                               :Penisilin ;
+             :bentukSediaan "kapsul" ;
+             :butuhResep "true"^^xsd:boolean ;
+             :kategoriKehamilan "B" ;
+             :kekuatanDosisMg 500 ;
+             :namaDagang "Amoxsan 500 mg" ;
+             :usiaMinimumTahun 12 ;
+             rdfs:label "Amoxsan 500 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik
+:Analgesik rdf:type owl:NamedIndividual ,
+                    :GolonganObat ;
+           :subGolonganDari :Obat_Sistem_Saraf ;
+           rdfs:label "Analgesik" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik_Non_Opioid
+:Analgesik_Non_Opioid rdf:type owl:NamedIndividual ,
+                               :GolonganObat ;
+                      :subGolonganDari :Analgesik ,
+                                       :Obat_Sistem_Saraf ;
+                      rdfs:label "Analgesik Non-Opioid" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antasida
+:Antasida rdf:type owl:NamedIndividual ,
+                   :GolonganObat ;
+          :subGolonganDari :Obat_Metabolik_Pencernaan ;
+          rdfs:label "Antasida" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antibiotik
+:Antibiotik rdf:type owl:NamedIndividual ,
+                     :GolonganObat ;
+            :subGolonganDari :Antiinfeksi ;
+            rdfs:label "Antibiotik" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antidiabetik
+:Antidiabetik rdf:type owl:NamedIndividual ,
+                       :GolonganObat ;
+              :subGolonganDari :Obat_Metabolik_Pencernaan ;
+              rdfs:label "Antidiabetik" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antihipertensi
+:Antihipertensi rdf:type owl:NamedIndividual ,
+                         :GolonganObat ;
+                :subGolonganDari :Obat_Kardiovaskular ;
+                rdfs:label "Antihipertensi" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antiinfeksi
+:Antiinfeksi rdf:type owl:NamedIndividual ,
+                      :GolonganObat ;
+             rdfs:label "Antiinfeksi" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antikoagulan
+:Antikoagulan rdf:type owl:NamedIndividual ,
+                       :GolonganObat ;
+              :subGolonganDari :Obat_Kardiovaskular ;
+              rdfs:label "Antikoagulan" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Asam_Klavulanat
+:Asam_Klavulanat rdf:type owl:NamedIndividual ,
+                          :ZatAktif ;
+                 :terkandungDalam :Claneksi_500 ;
+                 rdfs:label "Asam Klavulanat" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Asam_Mefenamat
+:Asam_Mefenamat rdf:type owl:NamedIndividual ,
+                         :ZatAktif ;
+                :berinteraksiDengan :Warfarin ;
+                :kontraindikasiPada :Gangguan_Ginjal ,
+                                    :Tukak_Lambung ;
+                :terkandungDalam :Ponstan_500 ;
+                :tingkatInteraksi "mayor" ;
+                rdfs:label "Asam Mefenamat" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aspilet_80
+:Aspilet_80 rdf:type owl:NamedIndividual ,
+                     :Obat ,
+                     :ObatAnalgesik ,
+                     :ObatBebasTerbatas ,
+                     :ObatBerisikoInteraksi ,
+                     :ObatKontraindikasiHamil ;
+            :berinteraksiObatDengan :Capoten_25 ,
+                                    :Proris_400 ,
+                                    :Simarc_2 ;
+            :diindikasikanUntuk :Nyeri_Ringan ,
+                                :Pencegahan_Trombosis ;
+            :diproduksiOleh :Darya_Varia ;
+            :mengandungZatAktif :Aspirin ;
+            :termasukGolongan :Analgesik ,
+                              :NSAID ,
+                              :Obat_Sistem_Saraf ;
+            :bentukSediaan "tablet_kunyah" ;
+            :butuhResep "false"^^xsd:boolean ;
+            :kategoriKehamilan "D" ;
+            :kekuatanDosisMg 80 ;
+            :namaDagang "Aspilet 80 mg" ;
+            :usiaMinimumTahun 16 ;
+            rdfs:label "Aspilet 80 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aspirin
+:Aspirin rdf:type owl:NamedIndividual ,
+                  :ZatAktif ;
+         :berinteraksiDengan :Ibuprofen ,
+                             :Kaptopril ,
+                             :Warfarin ;
+         :kontraindikasiPada :Kehamilan ,
+                             :Tukak_Lambung ;
+         :terkandungDalam :Aspilet_80 ;
+         :tingkatInteraksi "mayor" ;
+         rdfs:label "Aspirin" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Azitromisin
+:Azitromisin rdf:type owl:NamedIndividual ,
+                      :ZatAktif ;
+             :terkandungDalam :Zithromax_500 ;
+             rdfs:label "Azitromisin" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Beta_Blocker
+:Beta_Blocker rdf:type owl:NamedIndividual ,
+                       :GolonganObat ;
+              :subGolonganDari :Antihipertensi ,
+                               :Obat_Kardiovaskular ;
+              rdfs:label "Beta Blocker" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Bisoprolol
+:Bisoprolol rdf:type owl:NamedIndividual ,
+                     :ZatAktif ;
+            :terkandungDalam :Concor_5 ;
+            rdfs:label "Bisoprolol" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Capoten_25
+:Capoten_25 rdf:type owl:NamedIndividual ,
+                     :Obat ,
+                     :ObatBerisikoInteraksi ,
+                     :ObatKeras ,
+                     :ObatKontraindikasiHamil ;
+            :berinteraksiObatDengan :Aspilet_80 ,
+                                    :Glucophage_500 ,
+                                    :Proris_400 ;
+            :diindikasikanUntuk :Hipertensi ;
+            :diproduksiOleh :Kalbe_Farma ;
+            :mengandungZatAktif :Kaptopril ;
+            :termasukGolongan :ACE_Inhibitor ,
+                              :Antihipertensi ,
+                              :Obat_Kardiovaskular ;
+            :bentukSediaan "tablet" ;
+            :butuhResep "true"^^xsd:boolean ;
+            :kategoriKehamilan "D" ;
+            :kekuatanDosisMg 25 ;
+            :namaDagang "Capoten 25 mg" ;
+            :usiaMinimumTahun 18 ;
+            rdfs:label "Capoten 25 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Claneksi_500
+:Claneksi_500 rdf:type owl:NamedIndividual ,
+                       :Obat ,
+                       :ObatKeras ,
+                       :ObatKombinasi ;
+              :diindikasikanUntuk :Infeksi_Bakteri ;
+              :diproduksiOleh :Sanbe_Farma ;
+              :mengandungZatAktif :Amoksisilin ,
+                                  :Asam_Klavulanat ;
+              :termasukGolongan :Antibiotik ,
+                                :Antiinfeksi ,
+                                :Penisilin ;
+              :bentukSediaan "kaplet" ;
+              :butuhResep "true"^^xsd:boolean ;
+              :kategoriKehamilan "B" ;
+              :kekuatanDosisMg 625 ;
+              :namaDagang "Claneksi 500 mg" ;
+              :usiaMinimumTahun 12 ;
+              rdfs:label "Claneksi 500 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Concor_5
+:Concor_5 rdf:type owl:NamedIndividual ,
+                   :Obat ,
+                   :ObatKeras ;
+          :diindikasikanUntuk :Hipertensi ;
+          :diproduksiOleh :Merck_Indonesia ;
+          :mengandungZatAktif :Bisoprolol ;
+          :termasukGolongan :Antihipertensi ,
+                            :Beta_Blocker ,
+                            :Obat_Kardiovaskular ;
+          :bentukSediaan "tablet" ;
+          :butuhResep "true"^^xsd:boolean ;
+          :kategoriKehamilan "C" ;
+          :kekuatanDosisMg 5 ;
+          :namaDagang "Concor 5 mg" ;
+          :usiaMinimumTahun 18 ;
+          rdfs:label "Concor 5 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Darya_Varia
+:Darya_Varia rdf:type owl:NamedIndividual ,
+                      :Produsen ;
+             rdfs:label "Darya-Varia Laboratoria" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Demam
+:Demam rdf:type owl:NamedIndividual ,
+                :Indikasi ,
+                :KondisiMedis ;
+       rdfs:label "Demam" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Diabetes_Tipe_2
+:Diabetes_Tipe_2 rdf:type owl:NamedIndividual ,
+                          :Indikasi ,
+                          :KondisiMedis ;
+                 rdfs:label "Diabetes Tipe 2" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ekstrak_Jahe
+:Ekstrak_Jahe rdf:type owl:NamedIndividual ,
+                       :ZatAktif ;
+              :terkandungDalam :Tolak_Angin_Herbal ;
+              rdfs:label "Ekstrak Jahe" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Eritromisin
+:Eritromisin rdf:type owl:NamedIndividual ,
+                      :ZatAktif ;
+             :berinteraksiDengan :Warfarin ;
+             :terkandungDalam :Erysanbe_500 ;
+             :tingkatInteraksi "moderat" ;
+             rdfs:label "Eritromisin" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Erysanbe_500
+:Erysanbe_500 rdf:type owl:NamedIndividual ,
+                       :Obat ,
+                       :ObatBerisikoInteraksi ,
+                       :ObatKeras ;
+              :berinteraksiObatDengan :Simarc_2 ;
+              :diindikasikanUntuk :Infeksi_Bakteri ;
+              :diproduksiOleh :Sanbe_Farma ;
+              :mengandungZatAktif :Eritromisin ;
+              :termasukGolongan :Antibiotik ,
+                                :Antiinfeksi ,
+                                :Makrolida ;
+              :bentukSediaan "kaplet" ;
+              :butuhResep "true"^^xsd:boolean ;
+              :kategoriKehamilan "B" ;
+              :kekuatanDosisMg 500 ;
+              :namaDagang "Erysanbe 500 mg" ;
+              :usiaMinimumTahun 12 ;
+              rdfs:label "Erysanbe 500 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Fahrenheit
+:Fahrenheit rdf:type owl:NamedIndividual ,
+                     :Produsen ;
+            rdfs:label "Fahrenheit" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GSK_Indonesia
+:GSK_Indonesia rdf:type owl:NamedIndividual ,
+                        :Produsen ;
+               rdfs:label "GSK Indonesia" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Gangguan_Ginjal
+:Gangguan_Ginjal rdf:type owl:NamedIndividual ,
+                          :GangguanOrgan ,
+                          :KondisiKontraindikasi ,
+                          :KondisiMedis ,
+                          :PenyakitPenyerta ;
+                 rdfs:label "Gangguan Ginjal" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Gangguan_Hati
+:Gangguan_Hati rdf:type owl:NamedIndividual ,
+                        :GangguanOrgan ,
+                        :KondisiKontraindikasi ,
+                        :KondisiMedis ,
+                        :PenyakitPenyerta ;
+               rdfs:label "Gangguan Hati" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Glucophage_500
+:Glucophage_500 rdf:type owl:NamedIndividual ,
+                         :Obat ,
+                         :ObatBerisikoInteraksi ,
+                         :ObatKeras ;
+                :berinteraksiObatDengan :Capoten_25 ;
+                :diindikasikanUntuk :Diabetes_Tipe_2 ;
+                :diproduksiOleh :Merck_Indonesia ;
+                :mengandungZatAktif :Metformin ;
+                :termasukGolongan :Antidiabetik ,
+                                  :Obat_Metabolik_Pencernaan ;
+                :bentukSediaan "tablet" ;
+                :butuhResep "true"^^xsd:boolean ;
+                :kategoriKehamilan "B" ;
+                :kekuatanDosisMg 500 ;
+                :namaDagang "Glucophage 500 mg" ;
+                :usiaMinimumTahun 10 ;
+                rdfs:label "Glucophage 500 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Herbal_Terstandar
+:Herbal_Terstandar rdf:type owl:NamedIndividual ,
+                            :GolonganObat ;
+                   :subGolonganDari :Obat_Metabolik_Pencernaan ;
+                   rdfs:label "Herbal Terstandar" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Hidrotalsit
+:Hidrotalsit rdf:type owl:NamedIndividual ,
+                      :ZatAktif ;
+             :terkandungDalam :Promag_Tablet ;
+             rdfs:label "Hidrotalsit" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Hipertensi
+:Hipertensi rdf:type owl:NamedIndividual ,
+                     :Indikasi ,
+                     :KondisiMedis ;
+            rdfs:label "Hipertensi" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ibuprofen
+:Ibuprofen rdf:type owl:NamedIndividual ,
+                    :ZatAktif ;
+           :berinteraksiDengan :Aspirin ,
+                               :Kaptopril ,
+                               :Warfarin ;
+           :kontraindikasiPada :Gangguan_Ginjal ,
+                               :Tukak_Lambung ;
+           :terkandungDalam :Proris_400 ;
+           :tingkatInteraksi "mayor" ;
+           rdfs:label "Ibuprofen" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Infeksi_Bakteri
+:Infeksi_Bakteri rdf:type owl:NamedIndividual ,
+                          :Indikasi ,
+                          :KondisiMedis ;
+                 rdfs:label "Infeksi Bakteri" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kafein
+:Kafein rdf:type owl:NamedIndividual ,
+                 :ZatAktif ;
+        :terkandungDalam :Panadol_Extra ;
+        rdfs:label "Kafein" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kalbe_Farma
+:Kalbe_Farma rdf:type owl:NamedIndividual ,
+                      :Produsen ;
+             rdfs:label "Kalbe Farma" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kaptopril
+:Kaptopril rdf:type owl:NamedIndividual ,
+                    :ZatAktif ;
+           :berinteraksiDengan :Aspirin ,
+                               :Ibuprofen ,
+                               :Metformin ;
+           :kontraindikasiPada :Kehamilan ;
+           :terkandungDalam :Capoten_25 ;
+           :tingkatInteraksi "moderat" ;
+           rdfs:label "Kaptopril" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kehamilan
+:Kehamilan rdf:type owl:NamedIndividual ,
+                    :KondisiFisiologis ,
+                    :KondisiKontraindikasi ,
+                    :KondisiMedis ;
+           rdfs:label "Kehamilan" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Magnesium_Hidroksida
+:Magnesium_Hidroksida rdf:type owl:NamedIndividual ,
+                               :ZatAktif ;
+                      :terkandungDalam :Mylanta_Sirup ,
+                                       :Promag_Tablet ;
+                      rdfs:label "Magnesium Hidroksida" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Makrolida
+:Makrolida rdf:type owl:NamedIndividual ,
+                    :GolonganObat ;
+           :subGolonganDari :Antibiotik ,
+                            :Antiinfeksi ;
+           rdfs:label "Makrolida" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Merck_Indonesia
+:Merck_Indonesia rdf:type owl:NamedIndividual ,
+                          :Produsen ;
+                 rdfs:label "Merck Indonesia" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Metformin
+:Metformin rdf:type owl:NamedIndividual ,
+                    :ZatAktif ;
+           :berinteraksiDengan :Kaptopril ;
+           :kontraindikasiPada :Gangguan_Ginjal ;
+           :terkandungDalam :Glucophage_500 ;
+           rdfs:label "Metformin" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Mylanta_Sirup
+:Mylanta_Sirup rdf:type owl:NamedIndividual ,
+                        :Obat ,
+                        :ObatBebas ,
+                        :ObatKombinasi ;
+               :diindikasikanUntuk :Tukak_Lambung_Indikasi ;
+               :diproduksiOleh :Pfizer_Indonesia ;
+               :mengandungZatAktif :Aluminium_Hidroksida ,
+                                   :Magnesium_Hidroksida ;
+               :termasukGolongan :Antasida ,
+                                 :Obat_Metabolik_Pencernaan ;
+               :bentukSediaan "suspensi" ;
+               :butuhResep "false"^^xsd:boolean ;
+               :kekuatanDosisMg 400 ;
+               :namaDagang "Mylanta Suspensi" ;
+               :usiaMinimumTahun 6 ;
+               rdfs:label "Mylanta Suspensi" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#NSAID
+:NSAID rdf:type owl:NamedIndividual ,
+                :GolonganObat ;
+       :subGolonganDari :Analgesik ,
+                        :Obat_Sistem_Saraf ;
+       rdfs:label "NSAID" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Norvask_5
+:Norvask_5 rdf:type owl:NamedIndividual ,
+                    :Obat ,
+                    :ObatKeras ;
+           :diindikasikanUntuk :Hipertensi ;
+           :diproduksiOleh :Pfizer_Indonesia ;
+           :mengandungZatAktif :Amlodipin ;
+           :termasukGolongan :Antihipertensi ,
+                             :Obat_Kardiovaskular ;
+           :bentukSediaan "tablet" ;
+           :butuhResep "true"^^xsd:boolean ;
+           :kategoriKehamilan "C" ;
+           :kekuatanDosisMg 5 ;
+           :namaDagang "Norvask 5 mg" ;
+           :usiaMinimumTahun 18 ;
+           rdfs:label "Norvask 5 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Nyeri_Ringan
+:Nyeri_Ringan rdf:type owl:NamedIndividual ,
+                       :Indikasi ,
+                       :KondisiMedis ;
+              rdfs:label "Nyeri Ringan" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Kardiovaskular
+:Obat_Kardiovaskular rdf:type owl:NamedIndividual ,
+                              :GolonganObat ;
+                     rdfs:label "Obat Kardiovaskular" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Metabolik_Pencernaan
+:Obat_Metabolik_Pencernaan rdf:type owl:NamedIndividual ,
+                                    :GolonganObat ;
+                           rdfs:label "Obat Metabolik dan Pencernaan" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Sistem_Saraf
+:Obat_Sistem_Saraf rdf:type owl:NamedIndividual ,
+                            :GolonganObat ;
+                   rdfs:label "Obat Sistem Saraf" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Panadol_500
+:Panadol_500 rdf:type owl:NamedIndividual ,
+                      :Obat ,
+                      :ObatAnalgesik ,
+                      :ObatBebas ;
+             :diindikasikanUntuk :Demam ,
+                                 :Nyeri_Ringan ;
+             :diproduksiOleh :GSK_Indonesia ;
+             :mengandungZatAktif :Parasetamol ;
+             :setaraTerapiDengan :Sanmol_500 ;
+             :termasukGolongan :Analgesik ,
+                               :Analgesik_Non_Opioid ,
+                               :Obat_Sistem_Saraf ;
+             :bentukSediaan "kaplet" ;
+             :butuhResep "false"^^xsd:boolean ;
+             :kategoriKehamilan "B" ;
+             :kekuatanDosisMg 500 ;
+             :namaDagang "Panadol Reguler" ;
+             :usiaMinimumTahun 12 ;
+             rdfs:label "Panadol Reguler" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Panadol_Extra
+:Panadol_Extra rdf:type owl:NamedIndividual ,
+                        :Obat ,
+                        :ObatAnalgesik ,
+                        :ObatBebas ,
+                        :ObatKombinasi ;
+               :diindikasikanUntuk :Demam ,
+                                   :Nyeri_Ringan ;
+               :diproduksiOleh :GSK_Indonesia ;
+               :mengandungZatAktif :Kafein ,
+                                   :Parasetamol ;
+               :termasukGolongan :Analgesik ,
+                                 :Analgesik_Non_Opioid ,
+                                 :Obat_Sistem_Saraf ;
+               :bentukSediaan "kaplet" ;
+               :butuhResep "false"^^xsd:boolean ;
+               :kategoriKehamilan "C" ;
+               :kekuatanDosisMg 565 ;
+               :namaDagang "Panadol Extra" ;
+               :usiaMinimumTahun 12 ;
+               rdfs:label "Panadol Extra" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Parasetamol
+:Parasetamol rdf:type owl:NamedIndividual ,
+                      :ZatAktif ;
+             :kontraindikasiPada :Gangguan_Hati ;
+             :terkandungDalam :Panadol_500 ,
+                              :Panadol_Extra ,
+                              :Sanmol_500 ,
+                              :Sanmol_Sirup ;
+             rdfs:label "Parasetamol" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien_Andi
+:Pasien_Andi rdf:type owl:NamedIndividual ,
+                      :Pasien ;
+             :memilikiKondisi :Gangguan_Ginjal ;
+             :sedangMengonsumsi :Capoten_25 ;
+             rdfs:label "Andi" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien_Budi
+:Pasien_Budi rdf:type owl:NamedIndividual ,
+                      :Pasien ;
+             :memilikiKondisi :Tukak_Lambung ;
+             :sedangMengonsumsi :Simarc_2 ;
+             rdfs:label "Budi" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien_Dewi
+:Pasien_Dewi rdf:type owl:NamedIndividual ,
+                      :Pasien ;
+             :memilikiKondisi :Kehamilan ;
+             rdfs:label "Dewi" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien_Sari
+:Pasien_Sari rdf:type owl:NamedIndividual ,
+                      :Pasien ;
+             :memilikiKondisi :Alergi_Penisilin ;
+             rdfs:label "Sari" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pencegahan_Trombosis
+:Pencegahan_Trombosis rdf:type owl:NamedIndividual ,
+                               :Indikasi ,
+                               :KondisiMedis ;
+                      rdfs:label "Pencegahan Trombosis" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Penisilin
+:Penisilin rdf:type owl:NamedIndividual ,
+                    :GolonganObat ;
+           :subGolonganDari :Antibiotik ,
+                            :Antiinfeksi ;
+           rdfs:label "Penisilin" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Peradangan
+:Peradangan rdf:type owl:NamedIndividual ,
+                     :Indikasi ,
+                     :KondisiMedis ;
+            rdfs:label "Peradangan" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pfizer_Indonesia
+:Pfizer_Indonesia rdf:type owl:NamedIndividual ,
+                           :Produsen ;
+                  rdfs:label "Pfizer Indonesia" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pharos_Indonesia
+:Pharos_Indonesia rdf:type owl:NamedIndividual ,
+                           :Produsen ;
+                  rdfs:label "Pharos Indonesia" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ponstan_500
+:Ponstan_500 rdf:type owl:NamedIndividual ,
+                      :Obat ,
+                      :ObatAnalgesik ,
+                      :ObatBerisikoInteraksi ,
+                      :ObatKeras ;
+             :berinteraksiObatDengan :Simarc_2 ;
+             :diindikasikanUntuk :Nyeri_Ringan ,
+                                 :Peradangan ;
+             :diproduksiOleh :Pfizer_Indonesia ;
+             :mengandungZatAktif :Asam_Mefenamat ;
+             :termasukGolongan :Analgesik ,
+                               :NSAID ,
+                               :Obat_Sistem_Saraf ;
+             :bentukSediaan "kaplet" ;
+             :butuhResep "true"^^xsd:boolean ;
+             :kategoriKehamilan "C" ;
+             :kekuatanDosisMg 500 ;
+             :namaDagang "Ponstan 500 mg" ;
+             :usiaMinimumTahun 14 ;
+             rdfs:label "Ponstan 500 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Promag_Tablet
+:Promag_Tablet rdf:type owl:NamedIndividual ,
+                        :Obat ,
+                        :ObatBebas ,
+                        :ObatKombinasi ;
+               :diindikasikanUntuk :Tukak_Lambung_Indikasi ;
+               :diproduksiOleh :Kalbe_Farma ;
+               :mengandungZatAktif :Hidrotalsit ,
+                                   :Magnesium_Hidroksida ;
+               :termasukGolongan :Antasida ,
+                                 :Obat_Metabolik_Pencernaan ;
+               :bentukSediaan "tablet_kunyah" ;
+               :butuhResep "false"^^xsd:boolean ;
+               :kekuatanDosisMg 400 ;
+               :namaDagang "Promag Tablet Kunyah" ;
+               :usiaMinimumTahun 6 ;
+               rdfs:label "Promag Tablet Kunyah" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Proris_400
+:Proris_400 rdf:type owl:NamedIndividual ,
+                     :Obat ,
+                     :ObatAnalgesik ,
+                     :ObatBebasTerbatas ,
+                     :ObatBerisikoInteraksi ;
+            :berinteraksiObatDengan :Aspilet_80 ,
+                                    :Capoten_25 ,
+                                    :Simarc_2 ;
+            :diindikasikanUntuk :Demam ,
+                                :Nyeri_Ringan ,
+                                :Peradangan ;
+            :diproduksiOleh :Pharos_Indonesia ;
+            :mengandungZatAktif :Ibuprofen ;
+            :termasukGolongan :Analgesik ,
+                              :NSAID ,
+                              :Obat_Sistem_Saraf ;
+            :bentukSediaan "kaplet" ;
+            :butuhResep "false"^^xsd:boolean ;
+            :kategoriKehamilan "C" ;
+            :kekuatanDosisMg 400 ;
+            :namaDagang "Proris Forte 400 mg" ;
+            :usiaMinimumTahun 12 ;
+            rdfs:label "Proris Forte 400 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanbe_Farma
+:Sanbe_Farma rdf:type owl:NamedIndividual ,
+                      :Produsen ;
+             rdfs:label "Sanbe Farma" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanmol_500
+:Sanmol_500 rdf:type owl:NamedIndividual ,
+                     :Obat ,
+                     :ObatAnalgesik ,
+                     :ObatBebas ;
+            :diindikasikanUntuk :Demam ,
+                                :Nyeri_Ringan ;
+            :diproduksiOleh :Sanbe_Farma ;
+            :mengandungZatAktif :Parasetamol ;
+            :setaraTerapiDengan :Panadol_500 ;
+            :termasukGolongan :Analgesik ,
+                              :Analgesik_Non_Opioid ,
+                              :Obat_Sistem_Saraf ;
+            :bentukSediaan "tablet" ;
+            :butuhResep "false"^^xsd:boolean ;
+            :kategoriKehamilan "B" ;
+            :kekuatanDosisMg 500 ;
+            :namaDagang "Sanmol 500 mg" ;
+            :usiaMinimumTahun 6 ;
+            rdfs:label "Sanmol 500 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanmol_Sirup
+:Sanmol_Sirup rdf:type owl:NamedIndividual ,
+                       :Obat ,
+                       :ObatAnalgesik ,
+                       :ObatBebas ;
+              :diindikasikanUntuk :Demam ,
+                                  :Nyeri_Ringan ;
+              :diproduksiOleh :Sanbe_Farma ;
+              :mengandungZatAktif :Parasetamol ;
+              :termasukGolongan :Analgesik ,
+                                :Analgesik_Non_Opioid ,
+                                :Obat_Sistem_Saraf ;
+              :bentukSediaan "sirup" ;
+              :butuhResep "false"^^xsd:boolean ;
+              :kategoriKehamilan "B" ;
+              :kekuatanDosisMg 120 ;
+              :namaDagang "Sanmol Sirup 120 mg/5 ml" ;
+              :usiaMinimumTahun 1 ;
+              rdfs:label "Sanmol Sirup 120 mg/5 ml" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sido_Muncul
+:Sido_Muncul rdf:type owl:NamedIndividual ,
+                      :Produsen ;
+             rdfs:label "Sido Muncul" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Simarc_2
+:Simarc_2 rdf:type owl:NamedIndividual ,
+                   :Obat ,
+                   :ObatBerisikoInteraksi ,
+                   :ObatKeras ,
+                   :ObatKontraindikasiHamil ;
+          :berinteraksiObatDengan :Aspilet_80 ,
+                                  :Erysanbe_500 ,
+                                  :Ponstan_500 ,
+                                  :Proris_400 ;
+          :diindikasikanUntuk :Pencegahan_Trombosis ;
+          :diproduksiOleh :Fahrenheit ;
+          :mengandungZatAktif :Warfarin ;
+          :termasukGolongan :Antikoagulan ,
+                            :Obat_Kardiovaskular ;
+          :bentukSediaan "tablet" ;
+          :butuhResep "true"^^xsd:boolean ;
+          :kategoriKehamilan "X" ;
+          :kekuatanDosisMg 2 ;
+          :namaDagang "Simarc 2 mg" ;
+          :usiaMinimumTahun 18 ;
+          rdfs:label "Simarc 2 mg" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tolak_Angin_Herbal
+:Tolak_Angin_Herbal rdf:type owl:NamedIndividual ,
+                             :Obat ,
+                             :ObatBebas ;
+                    :diindikasikanUntuk :Nyeri_Ringan ;
+                    :diproduksiOleh :Sido_Muncul ;
+                    :mengandungZatAktif :Ekstrak_Jahe ;
+                    :termasukGolongan :Herbal_Terstandar ,
+                                      :Obat_Metabolik_Pencernaan ;
+                    :bentukSediaan "cair" ;
+                    :butuhResep "false"^^xsd:boolean ;
+                    :kekuatanDosisMg 1500 ;
+                    :namaDagang "Tolak Angin Cair" ;
+                    :usiaMinimumTahun 12 ;
+                    rdfs:label "Tolak Angin Cair" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tukak_Lambung
+:Tukak_Lambung rdf:type owl:NamedIndividual ,
+                        :GangguanSaluranCerna ,
+                        :KondisiKontraindikasi ,
+                        :KondisiMedis ,
+                        :PenyakitPenyerta ;
+               rdfs:label "Tukak Lambung" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tukak_Lambung_Indikasi
+:Tukak_Lambung_Indikasi rdf:type owl:NamedIndividual ,
+                                 :Indikasi ,
+                                 :KondisiMedis ;
+                        rdfs:label "Tukak Lambung (Terapi Antasida)" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Warfarin
+:Warfarin rdf:type owl:NamedIndividual ,
+                   :ZatAktif ;
+          :berinteraksiDengan :Asam_Mefenamat ,
+                              :Aspirin ,
+                              :Eritromisin ,
+                              :Ibuprofen ;
+          :kontraindikasiPada :Kehamilan ;
+          :terkandungDalam :Simarc_2 ;
+          :tingkatInteraksi "mayor" ;
+          rdfs:label "Warfarin" .
+
+
+###  http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Zithromax_500
+:Zithromax_500 rdf:type owl:NamedIndividual ,
+                        :Obat ,
+                        :ObatKeras ;
+               :diindikasikanUntuk :Infeksi_Bakteri ;
+               :diproduksiOleh :Pfizer_Indonesia ;
+               :mengandungZatAktif :Azitromisin ;
+               :termasukGolongan :Antibiotik ,
+                                 :Antiinfeksi ,
+                                 :Makrolida ;
+               :bentukSediaan "tablet" ;
+               :butuhResep "true"^^xsd:boolean ;
+               :kategoriKehamilan "B" ;
+               :kekuatanDosisMg 500 ;
+               :namaDagang "Zithromax 500 mg" ;
+               :usiaMinimumTahun 12 ;
+               rdfs:label "Zithromax 500 mg" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :AlergiObat
+                :KondisiFisiologis
+                :PenyakitPenyerta
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :GolonganObat
+                :KondisiMedis
+                :Obat
+                :Pasien
+                :Produsen
+                :ZatAktif
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :ObatBebas
+                :ObatBebasTerbatas
+                :ObatKeras
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Aluminium_Hidroksida
+                        :Amlodipin
+                        :Amoksisilin
+                        :Asam_Klavulanat
+                        :Asam_Mefenamat
+                        :Aspirin
+                        :Azitromisin
+                        :Bisoprolol
+                        :Ekstrak_Jahe
+                        :Eritromisin
+                        :Hidrotalsit
+                        :Ibuprofen
+                        :Kafein
+                        :Kaptopril
+                        :Magnesium_Hidroksida
+                        :Metformin
+                        :Parasetamol
+                        :Warfarin
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Amoxsan_500
+                        :Aspilet_80
+                        :Capoten_25
+                        :Claneksi_500
+                        :Concor_5
+                        :Erysanbe_500
+                        :Glucophage_500
+                        :Mylanta_Sirup
+                        :Norvask_5
+                        :Panadol_500
+                        :Panadol_Extra
+                        :Ponstan_500
+                        :Promag_Tablet
+                        :Proris_400
+                        :Sanmol_500
+                        :Sanmol_Sirup
+                        :Simarc_2
+                        :Tolak_Angin_Herbal
+                        :Zithromax_500
+                      )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

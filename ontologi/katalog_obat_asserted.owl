@@ -257,4 +257,619 @@
             <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GangguanOrgan"/>
         </owl:members>
     </rdf:Description>
+
+    <!-- ================= INDIVIDUALS (80 INDIVIDUALS) ================= -->
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Sistem_Saraf">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Obat Sistem Saraf</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Kardiovaskular">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Obat Kardiovaskular</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antiinfeksi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Antiinfeksi</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Metabolik_Pencernaan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Obat Metabolik dan Pencernaan</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Analgesik</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Sistem_Saraf"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik_Non_Opioid">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Analgesik Non-Opioid</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#NSAID">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>NSAID</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antibiotik">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Antibiotik</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antiinfeksi"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Penisilin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Penisilin</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antibiotik"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Makrolida">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Makrolida</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antibiotik"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antihipertensi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Antihipertensi</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Kardiovaskular"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ACE_Inhibitor">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>ACE Inhibitor</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antihipertensi"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Beta_Blocker">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Beta Blocker</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antihipertensi"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antikoagulan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Antikoagulan</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Kardiovaskular"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antidiabetik">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Antidiabetik</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Metabolik_Pencernaan"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antasida">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Antasida</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Metabolik_Pencernaan"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Herbal_Terstandar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:label>Herbal Terstandar</rdfs:label>
+        <subGolonganDari rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat_Metabolik_Pencernaan"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Parasetamol">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Parasetamol</rdfs:label>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Gangguan_Hati"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kafein">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Kafein</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ibuprofen">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Ibuprofen</rdfs:label>
+        <berinteraksiDengan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kaptopril"/>
+        <berinteraksiDengan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aspirin"/>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tukak_Lambung"/>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Gangguan_Ginjal"/>
+        <tingkatInteraksi>mayor</tingkatInteraksi>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aspirin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Aspirin</rdfs:label>
+        <berinteraksiDengan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kaptopril"/>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kehamilan"/>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tukak_Lambung"/>
+        <tingkatInteraksi>mayor</tingkatInteraksi>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Asam_Mefenamat">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Asam Mefenamat</rdfs:label>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tukak_Lambung"/>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Gangguan_Ginjal"/>
+        <tingkatInteraksi>mayor</tingkatInteraksi>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Warfarin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Warfarin</rdfs:label>
+        <berinteraksiDengan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aspirin"/>
+        <berinteraksiDengan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ibuprofen"/>
+        <berinteraksiDengan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Asam_Mefenamat"/>
+        <berinteraksiDengan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Eritromisin"/>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kehamilan"/>
+        <tingkatInteraksi>mayor</tingkatInteraksi>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amoksisilin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Amoksisilin</rdfs:label>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Alergi_Penisilin"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Asam_Klavulanat">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Asam Klavulanat</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Azitromisin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Azitromisin</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Eritromisin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Eritromisin</rdfs:label>
+        <tingkatInteraksi>moderat</tingkatInteraksi>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kaptopril">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Kaptopril</rdfs:label>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kehamilan"/>
+        <tingkatInteraksi>moderat</tingkatInteraksi>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amlodipin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Amlodipin</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Bisoprolol">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Bisoprolol</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Metformin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Metformin</rdfs:label>
+        <berinteraksiDengan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kaptopril"/>
+        <kontraindikasiPada rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Gangguan_Ginjal"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Hidrotalsit">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Hidrotalsit</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Magnesium_Hidroksida">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Magnesium Hidroksida</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aluminium_Hidroksida">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Aluminium Hidroksida</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ekstrak_Jahe">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:label>Ekstrak Jahe</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanbe_Farma">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+        <rdfs:label>Sanbe Farma</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GSK_Indonesia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+        <rdfs:label>GSK Indonesia</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pharos_Indonesia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+        <rdfs:label>Pharos Indonesia</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Darya_Varia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+        <rdfs:label>Darya-Varia Laboratoria</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pfizer_Indonesia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+        <rdfs:label>Pfizer Indonesia</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Fahrenheit">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+        <rdfs:label>Fahrenheit</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kalbe_Farma">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+        <rdfs:label>Kalbe Farma</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Merck_Indonesia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+        <rdfs:label>Merck Indonesia</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sido_Muncul">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+        <rdfs:label>Sido Muncul</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Demam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi"/>
+        <rdfs:label>Demam</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Nyeri_Ringan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi"/>
+        <rdfs:label>Nyeri Ringan</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Peradangan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi"/>
+        <rdfs:label>Peradangan</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pencegahan_Trombosis">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi"/>
+        <rdfs:label>Pencegahan Trombosis</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Infeksi_Bakteri">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi"/>
+        <rdfs:label>Infeksi Bakteri</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Hipertensi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi"/>
+        <rdfs:label>Hipertensi</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Diabetes_Tipe_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi"/>
+        <rdfs:label>Diabetes Tipe 2</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tukak_Lambung_Indikasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi"/>
+        <rdfs:label>Tukak Lambung (Terapi Antasida)</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kehamilan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiFisiologis"/>
+        <rdfs:label>Kehamilan</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Alergi_Penisilin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#AlergiObat"/>
+        <rdfs:label>Alergi Penisilin</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tukak_Lambung">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GangguanSaluranCerna"/>
+        <rdfs:label>Tukak Lambung</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Gangguan_Ginjal">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GangguanOrgan"/>
+        <rdfs:label>Gangguan Ginjal</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Gangguan_Hati">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GangguanOrgan"/>
+        <rdfs:label>Gangguan Hati</rdfs:label>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanmol_500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebas"/>
+        <rdfs:label>Sanmol 500 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik_Non_Opioid"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Parasetamol"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Demam"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Nyeri_Ringan"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanbe_Farma"/>
+        <setaraTerapiDengan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Panadol_500"/>
+        <namaDagang>Sanmol 500 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</kekuatanDosisMg>
+        <bentukSediaan>tablet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</usiaMinimumTahun>
+        <kategoriKehamilan>B</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Panadol_500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebas"/>
+        <rdfs:label>Panadol Reguler</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik_Non_Opioid"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Parasetamol"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Demam"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Nyeri_Ringan"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GSK_Indonesia"/>
+        <namaDagang>Panadol Reguler</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</kekuatanDosisMg>
+        <bentukSediaan>kaplet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</usiaMinimumTahun>
+        <kategoriKehamilan>B</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanmol_Sirup">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebas"/>
+        <rdfs:label>Sanmol Sirup 120 mg/5 ml</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik_Non_Opioid"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Parasetamol"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Demam"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Nyeri_Ringan"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanbe_Farma"/>
+        <namaDagang>Sanmol Sirup 120 mg/5 ml</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</kekuatanDosisMg>
+        <bentukSediaan>sirup</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</usiaMinimumTahun>
+        <kategoriKehamilan>B</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Panadol_Extra">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebas"/>
+        <rdfs:label>Panadol Extra</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik_Non_Opioid"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Parasetamol"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kafein"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Nyeri_Ringan"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Demam"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GSK_Indonesia"/>
+        <namaDagang>Panadol Extra</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">565</kekuatanDosisMg>
+        <bentukSediaan>kaplet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</usiaMinimumTahun>
+        <kategoriKehamilan>C</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Proris_400">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebasTerbatas"/>
+        <rdfs:label>Proris Forte 400 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#NSAID"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ibuprofen"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Demam"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Nyeri_Ringan"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Peradangan"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pharos_Indonesia"/>
+        <namaDagang>Proris Forte 400 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</kekuatanDosisMg>
+        <bentukSediaan>kaplet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</usiaMinimumTahun>
+        <kategoriKehamilan>C</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aspilet_80">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebasTerbatas"/>
+        <rdfs:label>Aspilet 80 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#NSAID"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aspirin"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pencegahan_Trombosis"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Nyeri_Ringan"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Darya_Varia"/>
+        <namaDagang>Aspilet 80 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</kekuatanDosisMg>
+        <bentukSediaan>tablet_kunyah</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</usiaMinimumTahun>
+        <kategoriKehamilan>D</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ponstan_500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        <rdfs:label>Ponstan 500 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#NSAID"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Asam_Mefenamat"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Nyeri_Ringan"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Peradangan"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pfizer_Indonesia"/>
+        <namaDagang>Ponstan 500 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</kekuatanDosisMg>
+        <bentukSediaan>kaplet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</usiaMinimumTahun>
+        <kategoriKehamilan>C</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Simarc_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        <rdfs:label>Simarc 2 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antikoagulan"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Warfarin"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pencegahan_Trombosis"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Fahrenheit"/>
+        <namaDagang>Simarc 2 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</kekuatanDosisMg>
+        <bentukSediaan>tablet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</usiaMinimumTahun>
+        <kategoriKehamilan>X</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amoxsan_500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        <rdfs:label>Amoxsan 500 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Penisilin"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amoksisilin"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Infeksi_Bakteri"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanbe_Farma"/>
+        <namaDagang>Amoxsan 500 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</kekuatanDosisMg>
+        <bentukSediaan>kapsul</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</usiaMinimumTahun>
+        <kategoriKehamilan>B</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Claneksi_500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        <rdfs:label>Claneksi 500 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Penisilin"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amoksisilin"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Asam_Klavulanat"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Infeksi_Bakteri"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanbe_Farma"/>
+        <namaDagang>Claneksi 500 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">625</kekuatanDosisMg>
+        <bentukSediaan>kaplet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</usiaMinimumTahun>
+        <kategoriKehamilan>B</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Zithromax_500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        <rdfs:label>Zithromax 500 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Makrolida"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Azitromisin"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Infeksi_Bakteri"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pfizer_Indonesia"/>
+        <namaDagang>Zithromax 500 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</kekuatanDosisMg>
+        <bentukSediaan>tablet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</usiaMinimumTahun>
+        <kategoriKehamilan>B</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Erysanbe_500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        <rdfs:label>Erysanbe 500 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Makrolida"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Eritromisin"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Infeksi_Bakteri"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanbe_Farma"/>
+        <namaDagang>Erysanbe 500 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</kekuatanDosisMg>
+        <bentukSediaan>kaplet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</usiaMinimumTahun>
+        <kategoriKehamilan>B</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Capoten_25">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        <rdfs:label>Capoten 25 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ACE_Inhibitor"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kaptopril"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Hipertensi"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kalbe_Farma"/>
+        <namaDagang>Capoten 25 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</kekuatanDosisMg>
+        <bentukSediaan>tablet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</usiaMinimumTahun>
+        <kategoriKehamilan>D</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Norvask_5">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        <rdfs:label>Norvask 5 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antihipertensi"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amlodipin"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Hipertensi"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pfizer_Indonesia"/>
+        <namaDagang>Norvask 5 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</kekuatanDosisMg>
+        <bentukSediaan>tablet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</usiaMinimumTahun>
+        <kategoriKehamilan>C</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Concor_5">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        <rdfs:label>Concor 5 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Beta_Blocker"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Bisoprolol"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Hipertensi"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Merck_Indonesia"/>
+        <namaDagang>Concor 5 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</kekuatanDosisMg>
+        <bentukSediaan>tablet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</usiaMinimumTahun>
+        <kategoriKehamilan>C</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Glucophage_500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        <rdfs:label>Glucophage 500 mg</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antidiabetik"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Metformin"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Diabetes_Tipe_2"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Merck_Indonesia"/>
+        <namaDagang>Glucophage 500 mg</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</kekuatanDosisMg>
+        <bentukSediaan>tablet</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</usiaMinimumTahun>
+        <kategoriKehamilan>B</kategoriKehamilan>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Promag_Tablet">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebas"/>
+        <rdfs:label>Promag Tablet Kunyah</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antasida"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Hidrotalsit"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Magnesium_Hidroksida"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tukak_Lambung_Indikasi"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kalbe_Farma"/>
+        <namaDagang>Promag Tablet Kunyah</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</kekuatanDosisMg>
+        <bentukSediaan>tablet_kunyah</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</usiaMinimumTahun>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tolak_Angin_Herbal">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebas"/>
+        <rdfs:label>Tolak Angin Cair</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Herbal_Terstandar"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ekstrak_Jahe"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Nyeri_Ringan"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sido_Muncul"/>
+        <namaDagang>Tolak Angin Cair</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1500</kekuatanDosisMg>
+        <bentukSediaan>cair</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</usiaMinimumTahun>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Mylanta_Sirup">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebas"/>
+        <rdfs:label>Mylanta Suspensi</rdfs:label>
+        <termasukGolongan rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Antasida"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aluminium_Hidroksida"/>
+        <mengandungZatAktif rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Magnesium_Hidroksida"/>
+        <diindikasikanUntuk rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tukak_Lambung_Indikasi"/>
+        <diproduksiOleh rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pfizer_Indonesia"/>
+        <namaDagang>Mylanta Suspensi</namaDagang>
+        <kekuatanDosisMg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</kekuatanDosisMg>
+        <bentukSediaan>suspensi</bentukSediaan>
+        <butuhResep rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</butuhResep>
+        <usiaMinimumTahun rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</usiaMinimumTahun>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien_Budi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien"/>
+        <rdfs:label>Budi</rdfs:label>
+        <sedangMengonsumsi rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Simarc_2"/>
+        <memilikiKondisi rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tukak_Lambung"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien_Sari">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien"/>
+        <rdfs:label>Sari</rdfs:label>
+        <memilikiKondisi rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Alergi_Penisilin"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien_Dewi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien"/>
+        <rdfs:label>Dewi</rdfs:label>
+        <memilikiKondisi rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kehamilan"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien_Andi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien"/>
+        <rdfs:label>Andi</rdfs:label>
+        <sedangMengonsumsi rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Capoten_25"/>
+        <memilikiKondisi rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Gangguan_Ginjal"/>
+    </owl:NamedIndividual>
+    <!-- AllDifferent ZatAktif -->
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Parasetamol"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kafein"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ibuprofen"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aspirin"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Asam_Mefenamat"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Warfarin"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amoksisilin"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Asam_Klavulanat"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Azitromisin"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Eritromisin"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kaptopril"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amlodipin"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Bisoprolol"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Metformin"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Hidrotalsit"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Magnesium_Hidroksida"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aluminium_Hidroksida"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ekstrak_Jahe"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <!-- AllDifferent Obat -->
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanmol_500"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Panadol_500"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Sanmol_Sirup"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Panadol_Extra"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Proris_400"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Aspilet_80"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Ponstan_500"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Simarc_2"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Amoxsan_500"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Claneksi_500"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Zithromax_500"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Erysanbe_500"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Capoten_25"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Norvask_5"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Concor_5"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Glucophage_500"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Promag_Tablet"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Tolak_Angin_Herbal"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Mylanta_Sirup"/>
+        </owl:distinctMembers>
+    </rdf:Description>
 </rdf:RDF>
