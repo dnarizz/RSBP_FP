@@ -1,0 +1,260 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#"
+     xml:base="http://www.semanticweb.org/rsbp/ontologies/katalog-obat"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat">
+        <rdfs:label>Ontologi Katalog dan Interaksi Obat (Kelompok 10 RSBP E)</rdfs:label>
+    </owl:Ontology>
+
+    <!-- ================= OBJECT PROPERTIES ================= -->
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#termasukGolongan">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#termasukGolongan"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#subGolonganDari"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#subGolonganDari">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#mengandungZatAktif">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#terkandungDalam"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#terkandungDalam">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#mengandungZatAktif"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#berinteraksiDengan">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#berinteraksiObatDengan">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#mengandungZatAktif"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#berinteraksiDengan"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#terkandungDalam"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#setaraTerapiDengan">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#diindikasikanUntuk">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#kontraindikasiPada">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiKontraindikasi"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#diproduksiOleh">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#sedangMengonsumsi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#memilikiKondisi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiKontraindikasi"/>
+    </owl:ObjectProperty>
+
+    <!-- ================= DATA PROPERTIES ================= -->
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#namaDagang">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#kekuatanDosisMg">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#bentukSediaan">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#butuhResep">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#usiaMinimumTahun">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#kategoriKehamilan">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#tingkatInteraksi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <!-- ================= CLASSES (20 CLASSES, 4 LEVELS) ================= -->
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat">
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebas">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebasTerbatas">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat">
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif">
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen">
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien">
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiMedis">
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiMedis"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiKontraindikasi">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiMedis"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#AlergiObat">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiKontraindikasi"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiFisiologis">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiKontraindikasi"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#PenyakitPenyerta">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiKontraindikasi"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GangguanSaluranCerna">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#PenyakitPenyerta"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GangguanOrgan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#PenyakitPenyerta"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKombinasi">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#mengandungZatAktif"/>
+                        <owl:onClass rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBerisikoInteraksi">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#mengandungZatAktif"/>
+                        <owl:someValuesFrom>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#berinteraksiDengan"/>
+                                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+                            </owl:Restriction>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKontraindikasiHamil">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#mengandungZatAktif"/>
+                        <owl:someValuesFrom>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#kontraindikasiPada"/>
+                                <owl:hasValue rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Kehamilan"/>
+                            </owl:Restriction>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatAnalgesik">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#termasukGolongan"/>
+                        <owl:hasValue rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Analgesik"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+    </owl:Class>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Obat"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GolonganObat"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ZatAktif"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Produsen"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Pasien"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiMedis"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebas"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatBebasTerbatas"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#ObatKeras"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#Indikasi"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiKontraindikasi"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#AlergiObat"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#KondisiFisiologis"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#PenyakitPenyerta"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GangguanSaluranCerna"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rsbp/ontologies/katalog-obat#GangguanOrgan"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
