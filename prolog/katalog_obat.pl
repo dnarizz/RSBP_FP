@@ -405,3 +405,108 @@ memiliki_kondisi(pasien_budi, tukak_lambung).
 memiliki_kondisi(pasien_sari, alergi_penisilin).
 memiliki_kondisi(pasien_dewi, kehamilan).
 memiliki_kondisi(pasien_andi, gangguan_ginjal).
+
+% ---------------------------------------------------------------------
+% 6. RULES: Aturan Inferensi, Rekursi, dan Negation-as-Failure
+% ---------------------------------------------------------------------
+
+% R1 (Rekursif): Menelusuri hierarki golongan secara transitif ke atas.
+sub_golongan_rekursif(Sub, Super) :-
+    sub_golongan_dari(Sub, Super).
+sub_golongan_rekursif(Sub, Super) :-
+    sub_golongan_dari(Sub, Mid),
+    sub_golongan_rekursif(Mid, Super).
+
+% R2: Obat termasuk suatu golongan baik secara langsung maupun lewat subgolongan.
+termasuk_golongan_efektif(Obat, Gol) :-
+    termasuk_golongan(Obat, Gol).
+termasuk_golongan_efektif(Obat, Gol) :-
+    termasuk_golongan(Obat, Sub),
+    sub_golongan_rekursif(Sub, Gol).
+
+% R3: Sifat simetris untuk interaksi antar zat aktif.
+berinteraksi_zat_simetris(Z1, Z2, Tingkat) :-
+    berinteraksi_zat(Z1, Z2, Tingkat).
+berinteraksi_zat_simetris(Z1, Z2, Tingkat) :-
+    berinteraksi_zat(Z2, Z1, Tingkat).
+
+% R4: Sifat simetris untuk kesetaraan terapi obat.
+setara_terapi(O1, O2) :-
+    setara_terapi_dasar(O1, O2).
+setara_terapi(O1, O2) :-
+    setara_terapi_dasar(O2, O1).
+
+% R5 & R6: Dua obat berbeda berinteraksi jika zat aktif di dalamnya saling berinteraksi.
+berinteraksi_obat_tingkat(O1, O2, Z1, Z2, Tingkat) :-
+    obat(O1),
+    obat(O2),
+    O1 \= O2,
+    mengandung_zat_aktif(O1, Z1),
+    mengandung_zat_aktif(O2, Z2),
+    berinteraksi_zat_simetris(Z1, Z2, Tingkat).
+
+berinteraksi_obat(O1, O2) :-
+    berinteraksi_obat_tingkat(O1, O2, _, _, _).
+
+% R7: Obat kombinasi memiliki minimal dua zat aktif berbeda.
+obat_kombinasi(Obat) :-
+    obat(Obat),
+    mengandung_zat_aktif(Obat, Z1),
+    mengandung_zat_aktif(Obat, Z2),
+    Z1 \= Z2.
+
+% R8: Obat berisiko interaksi mengandung zat aktif yang punya catatan interaksi.
+obat_berisiko_interaksi(Obat) :-
+    obat(Obat),
+    mengandung_zat_aktif(Obat, Z),
+    berinteraksi_zat_simetris(Z, _, _).
+
+% R9 & R10: Kontraindikasi obat diturunkan dari zat aktif yang dikandungnya.
+obat_kontraindikasi_kondisi(Obat, Kondisi) :-
+    obat(Obat),
+    mengandung_zat_aktif(Obat, Z),
+    kontraindikasi_zat(Z, Kondisi).
+
+obat_kontraindikasi_hamil(Obat) :-
+    obat_kontraindikasi_kondisi(Obat, kehamilan).
+
+% R11: Obat tidak aman jika berinteraksi dengan obat rutin pasien atau kontraindikasi.
+tidak_aman_untuk_pasien(Pasien, Obat) :-
+    sedang_mengonsumsi(Pasien, ObatRutin),
+    berinteraksi_obat(Obat, ObatRutin).
+tidak_aman_untuk_pasien(Pasien, Obat) :-
+    memiliki_kondisi(Pasien, Kondisi),
+    obat_kontraindikasi_kondisi(Obat, Kondisi).
+
+% R12 (Negation-as-Failure): Mengikat Obat lebih dulu agar \+ aman dievaluasi pada ground term.
+aman_untuk_pasien(Pasien, Obat) :-
+    obat(Obat),
+    \+ tidak_aman_untuk_pasien(Pasien, Obat).
+
+% R13: Rekomendasi obat dari golongan tertentu yang aman bagi pasien.
+rekomendasi_obat_aman(Pasien, Golongan, Obat) :-
+    termasuk_golongan_efektif(Obat, Golongan),
+    aman_untuk_pasien(Pasien, Obat).
+
+% R14: Substitusi obat dengan indikasi sama tanpa zat pemicu alergi tertentu.
+obat_alternatif_tanpa_zat(ObatAsal, ZatAlergi, ObatAlt) :-
+    diindikasikan_untuk(ObatAsal, Indikasi),
+    diindikasikan_untuk(ObatAlt, Indikasi),
+    ObatAsal \= ObatAlt,
+    \+ mengandung_zat_aktif(ObatAlt, ZatAlergi).
+
+% R15 (CWA pada CQ8): Tidak ada bukti interaksi berarti dianggap tidak berinteraksi.
+tidak_berinteraksi_dengan(Obat, ObatTarget) :-
+    obat(Obat),
+    obat(ObatTarget),
+    Obat \= ObatTarget,
+    \+ berinteraksi_obat(Obat, ObatTarget).
+
+% R16 (CWA pada CQ9): Menganggap tidak tercatat kontraindikasi sebagai aman hamil.
+belum_tercatat_kategori_hamil(Obat) :-
+    obat(Obat),
+    \+ kategori_kehamilan(Obat, _).
+
+aman_hamil_cwa(Obat) :-
+    obat(Obat),
+    \+ obat_kontraindikasi_hamil(Obat).
