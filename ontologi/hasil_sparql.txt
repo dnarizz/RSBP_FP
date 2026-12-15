@@ -48,3 +48,34 @@ Ringkasan Statistik & Reasoner HermiT 1.4.3:
   - obat:Mylanta_Sirup, ObatKombinasi
   - obat:Panadol_Extra, ObatKombinasi
   - obat:Promag_Tablet, ObatKombinasi
+
+[CQ6 (Inferensi - Kelayakan & Negasi): Analgesik aman untuk Pasien_Budi] (Asserted: 0 baris | Inferred: 4 baris)
+  - obat:Panadol_500, Panadol Reguler
+  - obat:Panadol_Extra, Panadol Extra
+  - obat:Sanmol_500, Sanmol 500 mg
+  - obat:Sanmol_Sirup, Sanmol Sirup 120 mg/5 ml
+
+[CQ7 (Inferensi - Substitusi): Alternatif pengganti Amoxsan_500 tanpa Amoksisilin] (Asserted: 2 baris | Inferred: 2 baris)
+  - obat:Erysanbe_500, Erysanbe 500 mg
+  - obat:Zithromax_500, Zithromax 500 mg
+
+[CQ8 (Informasi Tidak Lengkap - OPTIONAL + !BOUND):] (Asserted: 0 baris | Inferred: 14 baris)
+  - obat:Amoxsan_500, Amoxsan 500 mg
+  - obat:Capoten_25, Capoten 25 mg
+  - obat:Claneksi_500, Claneksi 500 mg
+  - obat:Concor_5, Concor 5 mg
+  - obat:Glucophage_500, Glucophage 500 mg
+  - obat:Mylanta_Sirup, Mylanta Suspensi
+  - obat:Norvask_5, Norvask 5 mg
+  - obat:Panadol_500, Panadol Reguler
+  - obat:Panadol_Extra, Panadol Extra
+  - obat:Promag_Tablet, Promag Tablet Kunyah
+  - obat:Sanmol_500, Sanmol 500 mg
+  - obat:Sanmol_Sirup, Sanmol Sirup 120 mg/5 ml
+  - obat:Tolak_Angin_Herbal, Tolak Angin Cair
+  - obat:Zithromax_500, Zithromax 500 mg
+
+[CQ9 (Informasi Tidak Lengkap - OPTIONAL + !BOUND):] (Asserted: 0 baris | Inferred: 3 baris)
+  - obat:Mylanta_Sirup, Mylanta Suspensi
+  - obat:Promag_Tablet, Promag Tablet Kunyah
+  - obat:Tolak_Angin_Herbal, Tolak Angin Cair

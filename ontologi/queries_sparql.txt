@@ -98,3 +98,104 @@ WHERE {
   }
 }
 ORDER BY ?kategori ?obat
+
+# ==========================================================================
+# CQ6 (Inferensi - Kelayakan & Negasi): Analgesik aman untuk Pasien_Budi
+#     (Pasien_Budi mengonsumsi Simarc_2 & memiliki kondisi Tukak_Lambung)
+# ==========================================================================
+PREFIX obat: <http://www.semanticweb.org/rsbp/ontologies/katalog-obat#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?obat ?namaDagang
+WHERE {
+  ?obat obat:termasukGolongan obat:Analgesik ;
+        obat:namaDagang ?namaDagang .
+  FILTER NOT EXISTS {
+    obat:Pasien_Budi obat:sedangMengonsumsi ?obatRutin .
+    ?obat obat:berinteraksiObatDengan ?obatRutin .
+  }
+  FILTER NOT EXISTS {
+    obat:Pasien_Budi obat:memilikiKondisi ?kondisi .
+    ?obat obat:mengandungZatAktif ?zat .
+    ?zat obat:kontraindikasiPada ?kondisi .
+  }
+}
+ORDER BY ?obat
+
+# ==========================================================================
+# CQ7 (Inferensi - Substitusi): Alternatif pengganti Amoxsan_500 tanpa Amoksisilin
+# ==========================================================================
+PREFIX obat: <http://www.semanticweb.org/rsbp/ontologies/katalog-obat#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?alternatif ?namaDagang
+WHERE {
+  obat:Amoxsan_500 obat:diindikasikanUntuk ?indikasi .
+  ?alternatif obat:diindikasikanUntuk ?indikasi ;
+              obat:namaDagang ?namaDagang .
+  FILTER (?alternatif != obat:Amoxsan_500)
+  FILTER NOT EXISTS {
+    ?alternatif obat:mengandungZatAktif obat:Amoksisilin .
+  }
+}
+ORDER BY ?alternatif
+
+# ==========================================================================
+# CQ8 (Informasi Tidak Lengkap - OPTIONAL + !BOUND):
+#     Obat yang tidak tercatat berinteraksi dengan Simarc_2 (Warfarin)
+# ==========================================================================
+PREFIX obat: <http://www.semanticweb.org/rsbp/ontologies/katalog-obat#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?obat ?namaDagang
+WHERE {
+  ?obat rdf:type obat:Obat ;
+        obat:namaDagang ?namaDagang .
+  FILTER (?obat != obat:Simarc_2)
+  OPTIONAL {
+    ?obat obat:berinteraksiObatDengan ?interaksi .
+    FILTER (?interaksi = obat:Simarc_2)
+  }
+  FILTER (!BOUND(?interaksi))
+}
+ORDER BY ?obat
+
+# ==========================================================================
+# CQ9 (Informasi Tidak Lengkap - OPTIONAL + !BOUND):
+#     Obat yang belum tercatat kategori kehamilan maupun kontraindikasi hamil
+# ==========================================================================
+PREFIX obat: <http://www.semanticweb.org/rsbp/ontologies/katalog-obat#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?obat ?namaDagang
+WHERE {
+  ?obat rdf:type obat:Obat ;
+        obat:namaDagang ?namaDagang .
+  OPTIONAL { ?obat obat:kategoriKehamilan ?kat . }
+  OPTIONAL {
+    ?obat obat:mengandungZatAktif ?zat .
+    ?zat obat:kontraindikasiPada obat:Kehamilan .
+  }
+  FILTER (!BOUND(?kat) && !BOUND(?zat))
+}
+ORDER BY ?obat
+
+############################################################################
+# DL Query (Tab DL Query + Reasoner HermiT aktif) untuk membuktikan OWA:
+#
+# CQ8 (OWA): Obat and not (berinteraksiObatDengan value Simarc_2)
+#   -> Hasil: 0 individu (HermiT tidak menganggap ketiadaan fakta interaksi
+#      sebagai bukti bahwa dua obat pasti tidak berinteraksi).
+#
+# CQ9 (OWA): Obat and not ObatKontraindikasiHamil
+#   -> Hasil: 0 individu (HermiT tidak menyimpulkan suatu obat aman bagi
+#      ibu hamil hanya karena data kontraindikasi kehamilannya belum ada).
+############################################################################
