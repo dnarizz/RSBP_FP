@@ -1,0 +1,50 @@
+=== HASIL PENGUJIAN ONTOLOGI OWL + HERMIT 1.4.3 + SPARQL (CQ1 - CQ9) ===
+
+Ringkasan Statistik & Reasoner HermiT 1.4.3:
+- Asserted (katalog_obat_asserted.owl): 594 aksioma total (395 aksioma logis), 20 class, 12 object property, 7 data property, 80 individual.
+- Inferred (katalog_obat_inferred.ttl): 741 aksioma total (542 aksioma logis), konsisten = true, unsatisfiable classes = 0.
+- DL Query CQ8 OWA [Obat and not (berinteraksiObatDengan value Simarc_2)]: [] (0 individu)
+- DL Query CQ9 OWA [Obat and not ObatKontraindikasiHamil]: [] (0 individu)
+
+[CQ1 (Fakta): Obat mengandung Parasetamol beserta bentuk sediaan & dosisnya] (Asserted: 4 baris | Inferred: 4 baris)
+  - obat:Panadol_500, kaplet, 500
+  - obat:Panadol_Extra, kaplet, 565
+  - obat:Sanmol_500, tablet, 500
+  - obat:Sanmol_Sirup, sirup, 120
+
+[CQ2 (Fakta): Obat golongan keras untuk hipertensi beserta produsennya] (Asserted: 3 baris | Inferred: 3 baris)
+  - obat:Capoten_25, obat:Kalbe_Farma
+  - obat:Concor_5, obat:Merck_Indonesia
+  - obat:Norvask_5, obat:Pfizer_Indonesia
+
+[CQ3 (Inferensi - Hierarki & Transitivity): Semua obat golongan Analgesik] (Asserted: 0 baris | Inferred: 7 baris)
+  - obat:Aspilet_80, Aspilet 80 mg
+  - obat:Panadol_500, Panadol Reguler
+  - obat:Panadol_Extra, Panadol Extra
+  - obat:Ponstan_500, Ponstan 500 mg
+  - obat:Proris_400, Proris Forte 400 mg
+  - obat:Sanmol_500, Sanmol 500 mg
+  - obat:Sanmol_Sirup, Sanmol Sirup 120 mg/5 ml
+
+[CQ4 (Inferensi - Relasi Simetris & Property Chain): Pasangan obat berinteraksi] (Asserted: 0 baris | Inferred: 8 baris)
+  - obat:Aspilet_80, obat:Capoten_25
+  - obat:Aspilet_80, obat:Proris_400
+  - obat:Aspilet_80, obat:Simarc_2
+  - obat:Capoten_25, obat:Glucophage_500
+  - obat:Capoten_25, obat:Proris_400
+  - obat:Erysanbe_500, obat:Simarc_2
+  - obat:Ponstan_500, obat:Simarc_2
+  - obat:Proris_400, obat:Simarc_2
+
+[CQ5 (Inferensi - Defined Class + UNION): ObatKombinasi / ObatBerisikoInteraksi] (Asserted: 0 baris | Inferred: 11 baris)
+  - obat:Aspilet_80, ObatBerisikoInteraksi
+  - obat:Capoten_25, ObatBerisikoInteraksi
+  - obat:Erysanbe_500, ObatBerisikoInteraksi
+  - obat:Glucophage_500, ObatBerisikoInteraksi
+  - obat:Ponstan_500, ObatBerisikoInteraksi
+  - obat:Proris_400, ObatBerisikoInteraksi
+  - obat:Simarc_2, ObatBerisikoInteraksi
+  - obat:Claneksi_500, ObatKombinasi
+  - obat:Mylanta_Sirup, ObatKombinasi
+  - obat:Panadol_Extra, ObatKombinasi
+  - obat:Promag_Tablet, ObatKombinasi

@@ -1,0 +1,100 @@
+############################################################################
+# Daftar Query SPARQL & DL Query (Model 2: Protégé 5.6.9 + HermiT 1.4.3)
+# Kelompok 10 - RSBP E (Domain: Katalog dan Interaksi Obat)
+#
+# Catatan pemakaian di Protégé 5.6.9:
+# 1. Tab "SPARQL Query" membaca triple yang tersimpan di file aktif.
+#    - Jalankan pada katalog_obat_asserted.owl untuk melihat fakta asserted.
+#    - Jalankan pada katalog_obat_inferred.ttl untuk melihat hasil inferensi.
+#    Kosongkan kotak query terlebih dahulu (Ctrl+A, Delete) sebelum menempel
+#    satu blok query agar PREFIX tidak duplikat.
+# 2. Tab "Snap SPARQL Query" memakai reasoner aktif (HermiT) langsung di atas
+#    katalog_obat_asserted.owl untuk CQ1 - CQ7.
+# 3. Tab "DL Query" (Manchester Syntax, HermiT aktif) dipakai untuk menguji
+#    Open World Assumption pada CQ8 dan CQ9.
+############################################################################
+
+# ==========================================================================
+# CQ1 (Fakta): Obat mengandung Parasetamol beserta bentuk sediaan & dosisnya
+# ==========================================================================
+PREFIX obat: <http://www.semanticweb.org/rsbp/ontologies/katalog-obat#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?obat ?bentukSediaan ?dosisMg
+WHERE {
+  ?obat obat:mengandungZatAktif obat:Parasetamol ;
+        obat:bentukSediaan ?bentukSediaan ;
+        obat:kekuatanDosisMg ?dosisMg .
+}
+ORDER BY ?obat
+
+# ==========================================================================
+# CQ2 (Fakta): Obat golongan keras untuk hipertensi beserta produsennya
+# ==========================================================================
+PREFIX obat: <http://www.semanticweb.org/rsbp/ontologies/katalog-obat#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?obat ?produsen
+WHERE {
+  ?obat rdf:type obat:ObatKeras ;
+        obat:diindikasikanUntuk obat:Hipertensi ;
+        obat:diproduksiOleh ?produsen .
+}
+ORDER BY ?obat
+
+# ==========================================================================
+# CQ3 (Inferensi - Hierarki & Transitivity): Semua obat golongan Analgesik
+#     (termasuk melalui subgolongan Analgesik_Non_Opioid dan NSAID)
+# ==========================================================================
+PREFIX obat: <http://www.semanticweb.org/rsbp/ontologies/katalog-obat#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?obat ?namaDagang
+WHERE {
+  ?obat obat:termasukGolongan obat:Analgesik ;
+        obat:namaDagang ?namaDagang .
+}
+ORDER BY ?obat
+
+# ==========================================================================
+# CQ4 (Inferensi - Relasi Simetris & Property Chain): Pasangan obat berinteraksi
+# ==========================================================================
+PREFIX obat: <http://www.semanticweb.org/rsbp/ontologies/katalog-obat#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?obat1 ?obat2
+WHERE {
+  ?obat1 obat:berinteraksiObatDengan ?obat2 .
+  FILTER (STR(?obat1) < STR(?obat2))
+}
+ORDER BY ?obat1 ?obat2
+
+# ==========================================================================
+# CQ5 (Inferensi - Defined Class + UNION): ObatKombinasi / ObatBerisikoInteraksi
+# ==========================================================================
+PREFIX obat: <http://www.semanticweb.org/rsbp/ontologies/katalog-obat#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?obat ?kategori
+WHERE {
+  {
+    ?obat rdf:type obat:ObatKombinasi .
+    BIND("ObatKombinasi" AS ?kategori)
+  }
+  UNION
+  {
+    ?obat rdf:type obat:ObatBerisikoInteraksi .
+    BIND("ObatBerisikoInteraksi" AS ?kategori)
+  }
+}
+ORDER BY ?kategori ?obat
